@@ -1,98 +1,136 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { FileText, QrCode, Settings, Target } from "lucide-react-native";
+import React, { useState } from "react";
+import { Image, ScrollView, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+// Import components
+import FilterModal from "../../components/FilterModal";
+import NutritionCard from "../../components/NutritionCard";
+import PrimaryButton from "../../components/PrimaryButton";
+import ProgressCard from "../../components/ProgressCard";
+import SquareButton from "../../components/SquareButton";
 
-export default function HomeScreen() {
+const HomeScreen: React.FC = () => {
+  const [isPersonalisasiModalVisible, setIsPersonalisasiModalVisible] =
+    useState(false);
+
+  const handleScanProduct = (): void => {
+    console.log("Scan product pressed");
+  };
+
+  const handleRiwayatKonsumsi = (): void => {
+    console.log("Riwayat Konsumsi pressed");
+  };
+
+  const handleTargetNutrisi = (): void => {
+    console.log("Target Nutrisi pressed");
+  };
+
+  const handlePersonalisasi = (): void => {
+    setIsPersonalisasiModalVisible(true);
+  };
+
+  const handleClosePersonalisasiModal = (): void => {
+    setIsPersonalisasiModalVisible(false);
+  };
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
+    <SafeAreaView className="flex-1 bg-gray-50">
+      <ScrollView className="flex-1 px-4">
+        {/* Header */}
+        <View className="flex-row items-center justify-between pt-4 pb-6">
+          <View className="flex-row items-center">
+            {/* Profile Picture */}
+            <View className="w-12 h-12 rounded-full bg-gray-300 mr-3 overflow-hidden">
+              <Image
+                source={{ uri: "https://via.placeholder.com/48x48" }}
+                className="w-full h-full"
+                resizeMode="cover"
               />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+            </View>
+            {/* Greeting Text */}
+            <View>
+              <Text className="text-gray-800 text-base font-medium">
+                Hai, Muhammad Najwan!
+              </Text>
+              <Text className="text-gray-600 text-sm">
+                Yuk cek nutrisi harianmu!
+              </Text>
+            </View>
+          </View>
+        </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+        {/* Scan Product Container */}
+        <View className="bg-teal-700 rounded-xl p-6 mb-4">
+          <View className="flex-row items-center justify-between mb-4">
+            <View className="flex-1">
+              <Text className="text-white text-lg font-semibold mb-2">
+                Scan Produkmu Sekarang!
+              </Text>
+              <Text className="text-white text-sm opacity-90">
+                Dapatkan informasi gizi lengkap hanya{"\n"}dengan sekali foto
+              </Text>
+            </View>
+            {/* QR Code Icon */}
+            <View className="w-12 h-12 border-2 border-white border-dashed rounded-lg items-center justify-center">
+              <QrCode size={24} color="white" />
+            </View>
+          </View>
+
+          <PrimaryButton text="SCAN PRODUK" onPress={handleScanProduct} />
+        </View>
+
+        {/* Three Square Buttons */}
+        <View className="flex-row mb-4">
+          <SquareButton
+            icon={FileText}
+            title="Riwayat"
+            subtitle="Konsumsi"
+            onPress={handleRiwayatKonsumsi}
+          />
+          <SquareButton
+            icon={Target}
+            title="Target"
+            subtitle="Nutrisi"
+            onPress={handleTargetNutrisi}
+          />
+          <SquareButton
+            icon={Settings}
+            title="Personalisasi"
+            subtitle="Nutrisi"
+            onPress={handlePersonalisasi}
+          />
+        </View>
+
+        {/* Progress Card */}
+        <ProgressCard progress={45} />
+
+        {/* Nutrition Cards */}
+        <View className="flex-row mb-6">
+          <NutritionCard
+            title="Gula"
+            current={18}
+            total={30}
+            unit="g"
+            color="yellow"
+          />
+          <NutritionCard
+            title="Garam (Natrium)"
+            current={700}
+            total={2000}
+            unit="mg"
+            color="yellow"
+          />
+        </View>
+      </ScrollView>
+
+      {/* Personalisasi Modal */}
+      <FilterModal
+        visible={isPersonalisasiModalVisible}
+        onClose={handleClosePersonalisasiModal}
+      />
+    </SafeAreaView>
   );
-}
+};
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
+export default HomeScreen;

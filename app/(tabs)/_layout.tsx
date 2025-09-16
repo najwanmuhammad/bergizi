@@ -1,33 +1,69 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Tabs } from "expo-router";
+import { FileText, Home, ScanLine, Target, User } from "lucide-react-native";
+import { View } from "react-native";
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        tabBarShowLabel: true,
+        tabBarActiveTintColor: "#fff",
+        tabBarInactiveTintColor: "#d1d5db",
+        tabBarStyle: {
+          backgroundColor: "#0097A7",
+          height: 70,
+        },
+      }}
+    >
+      {/* Beranda */}
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Beranda",
+          tabBarIcon: ({ color, size }) => <Home size={size} color={color} />,
         }}
       />
+
+      {/* Target */}
       <Tabs.Screen
-        name="explore"
+        name="target"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Target",
+          tabBarIcon: ({ color, size }) => <Target size={size} color={color} />,
+        }}
+      />
+
+      {/* Scan (tengah, tombol custom) */}
+      <Tabs.Screen
+        name="scan"
+        options={{
+          title: "",
+          tabBarIcon: () => (
+            <View className="bg-[#006064] p-3 rounded-full -mt-8 shadow-lg">
+              <ScanLine size={28} color="white" />
+            </View>
+          ),
+        }}
+      />
+
+      {/* Riwayat */}
+      <Tabs.Screen
+        name="history"
+        options={{
+          title: "Riwayat",
+          tabBarIcon: ({ color, size }) => (
+            <FileText size={size} color={color} />
+          ),
+        }}
+      />
+
+      {/* Akun */}
+      <Tabs.Screen
+        name="account"
+        options={{
+          title: "Akun",
+          tabBarIcon: ({ color, size }) => <User size={size} color={color} />,
         }}
       />
     </Tabs>
